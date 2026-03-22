@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listing Caption Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dim: #8A6E30;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --card: #161616;
+  --border: #242424;
+  --mid: #444;
+  --muted: #666;
+  --white: #F0EDE8;
+  --radius: 1px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  min-height: 100vh;
+  font-weight: 300;
+}
+
+/* HEADER */
+header {
+  background: var(--black);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#header-biz {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--white);
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+#header-biz.placeholder {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.header-right {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* GOLD LINE */
+.gold-line { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+/* HERO */
+.hero {
+  padding: 56px 48px 44px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 32px;
+  background: var(--gold);
+}
+
+.hero-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  margin-top: 8px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 3rem;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+
+.hero-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2.2rem; }
+  header { padding: 0 24px; }
+  .hero { padding: 40px 24px 32px; }
+}
+
+/* PANELS */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--gold-dim);
+  padding: 32px;
+}
+
+.panel-label {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  margin-top: 20px;
+}
+label:first-of-type { margin-top: 0; }
+
+input, select, textarea {
+  width: 100%;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold-dim); }
+textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+select option { background: #111; }
+
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pill {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.15s;
+  font-family: 'Jost', sans-serif;
+}
+.pill:hover { border-color: var(--gold-dim); color: var(--gold-light); }
+.pill.active {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-generate {
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  background: transparent;
+  color: var(--gold);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-generate:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.btn-generate:active { opacity: 0.85; }
+.btn-generate:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* OUTPUT */
+.output-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--gold-dim);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+}
+
+.caption-box {
+  flex: 1;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  padding: 24px;
+  min-height: 360px;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--white);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 300;
+}
+
+.caption-box.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--mid);
+  gap: 14px;
+}
+
+.empty-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--border);
+  line-height: 1;
+}
+
+/* LOADING */
+.loading-wrap {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px; min-height: 360px;
+}
+.loading-serif {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-style: italic;
+  color: var(--gold-dim);
+  animation: glow 1.8s ease-in-out infinite;
+}
+@keyframes glow { 0%,100%{opacity:0.35} 50%{opacity:1} }
+.gold-bar { width: 60px; height: 1px; background: var(--gold-dim); animation: expand 1.8s ease-in-out infinite; }
+@keyframes expand { 0%,100%{width:20px;opacity:0.3} 50%{width:80px;opacity:1} }
+
+/* PLATFORM TAG */
+.platform-tag {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+/* ACTIONS */
+.output-actions { display: flex; gap: 10px; margin-top: 16px; }
+.btn-sm {
+  flex: 1; padding: 9px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem; font-weight: 400;
+  letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-sm:hover:not(:disabled) { border-color: var(--gold-dim); color: var(--gold); }
+.btn-sm:disabled { opacity: 0.2; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<header>
+  <div id="header-biz" class="placeholder">Enter your name below ↓</div>
+  <div class="header-right">Listing Caption Generator</div>
+</header>
+<div class="gold-line"></div>
+
+<div class="hero">
+  <div class="hero-eyebrow" id="hero-eyebrow">Luxury Real Estate</div>
+  <h1 class="hero-title">Captions that <em>sell.</em></h1>
+  <p class="hero-sub" id="hero-sub">Describe the property — get a scroll-stopping caption ready to post.</p>
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="panel">
+      <div class="panel-label">Property details</div>
+
+      <label>Your name / agency</label>
+      <input type="text" id="agent-name" placeholder="e.g. Michael Bacon" oninput="updateBranding(this.value)">
+
+      <label>Property address or suburb</label>
+      <input type="text" id="address" placeholder="e.g. Kangaroo Point, QLD">
+
+      <label>Property type</label>
+      <select id="type">
+        <option value="luxury apartment">Luxury apartment</option>
+        <option value="house">House</option>
+        <option value="penthouse">Penthouse</option>
+        <option value="riverfront home">Riverfront home</option>
+        <option value="investment property">Investment property</option>
+        <option value="off-market listing">Off-market listing</option>
+        <option value="new development">New development</option>
+      </select>
+
+      <label>Key features</label>
+      <textarea id="features" placeholder="e.g. 4 bed, 3 bath, rooftop terrace, river views, floor-to-ceiling glass, $3.2M..."></textarea>
+
+      <label>Platform</label>
+      <div class="pill-row" id="platform-row">
+        <button class="pill active" data-val="Instagram">Instagram</button>
+        <button class="pill" data-val="Facebook">Facebook</button>
+        <button class="pill" data-val="LinkedIn">LinkedIn</button>
+      </div>
+
+      <label>Style</label>
+      <div class="pill-row" id="style-row">
+        <button class="pill active" data-val="aspirational and evocative">Aspirational</button>
+        <button class="pill" data-val="direct and punchy">Direct</button>
+        <button class="pill" data-val="storytelling and editorial">Editorial</button>
+      </div>
+
+      <button class="btn-generate" id="gen-btn" onclick="generateCaption()">Generate Caption</button>
+    </div>
+
+    <div class="output-panel">
+      <div class="panel-label">Your caption</div>
+      <div class="caption-box empty" id="caption-output">
+        <div class="empty-mark">◆</div>
+        <div style="font-size:0.78rem;letter-spacing:1px">Fill in the property details<br>and generate your caption</div>
+      </div>
+      <div class="output-actions">
+        <button class="btn-sm" id="copy-btn" onclick="copyCaption()" disabled>Copy</button>
+        <button class="btn-sm" id="regen-btn" onclick="generateCaption()" disabled>Regenerate</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  ['platform-row','style-row'].forEach(id => {
+    document.querySelectorAll(`#${id} .pill`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll(`#${id} .pill`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+
+  function updateBranding(val) {
+    const name = val.trim();
+    const header = document.getElementById('header-biz');
+    const eyebrow = document.getElementById('hero-eyebrow');
+    const sub = document.getElementById('hero-sub');
+
+    if (name) {
+      header.textContent = name;
+      header.classList.remove('placeholder');
+      eyebrow.textContent = name + ' · Luxury Real Estate';
+      document.title = name + ' — Caption Generator';
+      sub.textContent = `Describe the property, ${name.split(' ')[0]} — get a scroll-stopping caption instantly.`;
+    } else {
+      header.textContent = 'Enter your name below ↓';
+      header.classList.add('placeholder');
+      eyebrow.textContent = 'Luxury Real Estate';
+      document.title = 'Listing Caption Generator';
+      sub.textContent = "Describe the property — get a scroll-stopping caption ready to post.";
+    }
+  }
+
+  async function generateCaption() {
+    const agentName = document.getElementById('agent-name').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const type = document.getElementById('type').value;
+    const features = document.getElementById('features').value.trim();
+    const platform = document.querySelector('#platform-row .pill.active')?.dataset.val || 'Instagram';
+    const style = document.querySelector('#style-row .pill.active')?.dataset.val || 'aspirational and evocative';
+    const output = document.getElementById('caption-output');
+
+    if (!features) {
+      output.className = 'caption-box empty';
+      output.innerHTML = '<div class="empty-mark" style="color:#8A3030">◆</div><div style="font-size:0.78rem;color:#8A3030;letter-spacing:1px">Describe the property first</div>';
+      return;
+    }
+
+    document.getElementById('gen-btn').disabled = true;
+    document.getElementById('copy-btn').disabled = true;
+    document.getElementById('regen-btn').disabled = true;
+
+    output.className = 'caption-box';
+    output.innerHTML = `<div class="loading-wrap"><div class="loading-serif">Crafting your caption...</div><div class="gold-bar"></div></div>`;
+
+    const limits = { Instagram: 300, Facebook: 500, LinkedIn: 600 };
+    const limit = limits[platform];
+
+    const prompt = `You are a luxury real estate copywriter for ${agentName || 'a top Australian real estate agent'}.
+
+Write a single ${platform} caption for this listing:
+- Type: ${type}
+- Location: ${address || 'Brisbane, QLD'}
+- Features: ${features}
+- Style: ${style}
+- Max ${limit} characters
+- Platform: ${platform}
+
+Rules:
+- Luxury, aspirational tone — this is premium real estate
+- Instagram: evocative opening line, strong visuals, 4-6 hashtags at end
+- Facebook/LinkedIn: slightly more detail, soft call to action
+- No generic phrases like "dream home" or "don't miss out"
+- Sound like a top agent with a strong personal brand, not a real estate template
+${agentName ? `- Can reference ${agentName.split(' ')[0]} or the agent's perspective naturally` : ''}
+- Output ONLY the caption. No preamble, no explanation.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await res.json();
+      const text = data.content?.[0]?.text || 'Something went wrong. Try again.';
+
+      output.className = 'caption-box';
+      output.dataset.raw = text;
+      output.innerHTML = `<div class="platform-tag">${platform}</div><div>${escHtml(text)}</div>`;
+
+      document.getElementById('copy-btn').disabled = false;
+      document.getElementById('regen-btn').disabled = false;
+
+    } catch(e) {
+      output.className = 'caption-box empty';
+      output.innerHTML = '<div class="empty-mark" style="color:#8A3030">◆</div><div style="font-size:0.78rem;color:#8A3030;letter-spacing:1px">Connection error — try again</div>';
+    }
+
+    document.getElementById('gen-btn').disabled = false;
+  }
+
+  function copyCaption() {
+    const raw = document.getElementById('caption-output').dataset.raw;
+    if (!raw) return;
+    navigator.clipboard.writeText(raw).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+
+  function escHtml(t) {
+    return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  }
+</script>
+</body>
+</html>
